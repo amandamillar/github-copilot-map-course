@@ -22,11 +22,13 @@ test case, end-to-end.
 2. In **Agent Mode**, give one prompt that asks the agent to:
    - add the `DELETE /tests/:id` handler in `src/app.ts` (`204` on success,
      `404` when missing);
-   - add tests in `tests/api.test.ts`;
+   - keep the existing tests and add separate tests for both delete scenarios
+     in `tests/api.test.ts`;
    - document the operation in `openapi.yaml` (the `delete:` block);
    - run `npm test` and iterate until green.
 3. **Review every step** — approve the plan, read each diff, don't rubber-stamp.
-4. Confirm `npm test` passes and the OpenAPI file documents the new route.
+4. From `exercises/exercise-7/starter`, confirm `npm test` passes and the
+   OpenAPI file documents the new route.
 
 ## Copilot features practised
 - **Agent Mode** — autonomous, multi-step, multi-file edits
@@ -46,9 +48,19 @@ across several files and keep them consistent.
 
 ## Definition of done
 - `src/app.ts` handles `DELETE /tests/:id` (204 / 404).
-- `tests/api.test.ts` covers delete-existing and delete-unknown; `npm test`
-  passes.
+- Keep the five existing tests and add separate delete-existing and
+  delete-unknown tests: at least seven tests pass, with none skipped or pending.
 - `openapi.yaml` documents the `delete:` operation under `/tests/{id}`.
+
+## Check and save your progress
+
+From the repository root, run `npm run check:exercise -- 7`. This independently
+verifies that deletion returns 204 with no body, actually removes the case, and
+returns a JSON error with 404 when missing. It also runs your tests, rejects
+skipped/pending tests, and checks the OpenAPI delete operation has 204 and 404
+responses. You still need to supervise the agent and review its changes.
+Once it passes, stage your work with `git add exercises/exercise-7`, then follow
+[the commit, pull, push, and Actions steps](../../README.md#progress-tracking).
 
 ---
 Works identically in a **GitHub Codespace** or **locally in VS Code**.

@@ -1,7 +1,9 @@
 # Exercise 3 — Model Bake-off Results
 
 > Fill in every section. Replace all _(placeholder)_ text with your own
-> observations. The Exercise 3 check verifies this file has been completed.
+> observations. `npm run check:exercise -- 3` (from the repository root) checks
+> the answer fields; this quoted instruction's example placeholder can stay.
+> You must run and compare the models yourself; the check cannot observe that.
 
 **The task:** generate a Playwright login test + page object for the sample
 app, three times, using three different model tiers via the **model picker**.

@@ -1,7 +1,8 @@
 # Exercise 2 — Prompting Results
 
 > Fill in every section below. Replace all _(placeholder)_ text with your own
-> observations. The Exercise 2 Check verifies that this file has been completed.
+> observations. `npm run check:exercise -- 2` (from the repository root) checks
+> the answer fields; this quoted instruction's example placeholder can stay.
 
 ## Attempt 1 — Minimal prompt
 

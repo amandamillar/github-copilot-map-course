@@ -75,11 +75,22 @@ config) — you don't need to run it separately.
 - More capable ≠ always better: note when a reasoning model was overkill.
 
 ## Definition of done
-- `LoginPage.ts` and `login.spec.ts` have no `TODO` / `not implemented` markers.
+- `LoginPage.ts` and `login.spec.ts` are implemented and the tests pass.
+- Both login tests run; neither is skipped or left pending.
 - `RESULTS.md` records all three runs and a final verdict — **no
-  `_(placeholder)_` left**.
+  unanswered placeholders left**.
+
+## Check and save your progress
+
+After installing Chromium as above, run `npm run check:exercise -- 3` from the
+repository root. This runs both login tests, rejects skipped tests, checks the
+page object independently, and checks that the comparison fields are filled
+in. The example placeholder in the quoted `RESULTS.md` instructions can stay.
+The check does not verify which models you used or judge the comparison:
+complete the three runs and reflection yourself.
+Once it passes, stage your work with
+`git add exercises/exercise-3`, then follow
+[the commit, pull, push, and Actions steps](../../README.md#progress-tracking).
 
 ---
-Both entry paths work. Playwright browser downloads are heavy, so the automated
-check validates your **completed files + recorded comparison** rather than
-running the browser in CI. You can still run the tests locally any time.
+Both entry paths work; GitHub Actions runs the same exercise check.

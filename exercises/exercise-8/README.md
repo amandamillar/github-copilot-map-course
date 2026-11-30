@@ -10,23 +10,53 @@ You'll work through four progressive parts — each one has a clear deliverable
 so you always know when you're done with that step.
 
 ## What you'll work on
-- `starter/.github/agents/code-reviewer.prompt.md` — security-review agent
-- `starter/.github/agents/test-writer.prompt.md` — test-generation agent
-- `starter/.github/agents/orchestrator.prompt.md` — orchestrator that chains both
+- `.github/agents/code-reviewer.agent.md` — security-review agent
+- `.github/agents/test-writer.agent.md` — test-generation agent
+- `.github/agents/orchestrator.agent.md` — orchestrator that chains both
 - `starter/review-target.ts` — seeded with **OWASP-flavoured** issues (hard-coded
   secret, SQL injection, `eval`, weak hashing, missing validation, secret-leaking
   logs). **Don't fix it by hand** — your agents do the work.
+
+The agent definitions live at the **repository root**, not inside `starter/`,
+so VS Code can discover them while the whole course repository is open.
+They are deliberately unfinished: defining their behaviour is your exercise.
+
+## What you run versus what the check runs
+
+You **do run real Copilot agents** in this exercise, using VS Code Chat:
+
+1. Run the code reviewer to produce findings.
+2. Run the test writer to produce tests for the intended safe behaviour.
+3. Run the orchestrator and observe it delegate those two tasks in sequence.
+
+This is a review-and-test-generation pipeline, not a supplied application or
+an automatic repair script. Tests for safe behaviour may fail against the
+deliberately unsafe target; review that output rather than assuming a test
+failure means the agents never ran.
+
+By contrast, `npm run check:exercise -- 8` and the GitHub Actions job only read
+the three agent files. They validate frontmatter with non-empty names and
+descriptions, role/instruction text, and the absence of TODOs. **They do not
+start Copilot, invoke an agent, run generated tests, or observe delegation.**
+A green check is therefore only the automated half of completion.
+
+Keep the course repository root open in VS Code. Use **Chat: Open
+Customizations → Agents** to confirm the definitions are discovered, and
+select the relevant agent in the Chat dropdown when you run it. If an agent
+is missing, check its `.agent.md` filename, repository-root location, and any
+frontmatter errors before continuing.
 
 ---
 
 ## Part 1 — Define & run the code reviewer (~10 min)
 
-1. Open `code-reviewer.prompt.md` and replace all TODOs:
+1. Open `.github/agents/code-reviewer.agent.md` at the repository root and replace all TODOs:
    - Give it a clear **role** (security review, OWASP Top 10 focus)
    - Specify **severity ratings** (Critical / High / Medium / Low)
    - Define an **output format** (e.g. a ranked findings list)
-2. Run the `code-reviewer` agent against `review-target.ts`.
-3. Read the output — does it catch all 5 issues? If not, tighten the prompt.
+2. Select `code-reviewer` from the VS Code Chat agent dropdown and run it
+   against `exercises/exercise-8/starter/review-target.ts`.
+3. Read the output — does it catch all six issues? If not, tighten the prompt.
 
 ✅ **Done when:** the agent produces a ranked findings list with no TODO markers left in the file.
 
@@ -34,13 +64,16 @@ so you always know when you're done with that step.
 
 ## Part 2 — Define & run the test writer (~10 min)
 
-1. Open `test-writer.prompt.md` and replace all TODOs:
+1. Open `.github/agents/test-writer.agent.md` and replace all TODOs:
    - Define the **role** (write thorough unit tests)
    - Specify the **test framework** (Node `node:test` + `assert`)
    - Set **coverage expectations** (happy path, error path, edge cases)
-2. Run the `test-writer` agent against `review-target.ts` to generate tests for
-   the *safe* versions of the functions.
-3. Check the output — are the edge cases covered?
+2. Select `test-writer` in the Chat agent dropdown and attach
+   `exercises/exercise-8/starter/review-target.ts` and the reviewer's findings.
+   Ask for tests for the *safe* versions of the functions, including the exact
+   command and working directory needed to run them.
+3. Review and run the generated tests — are the edge cases covered? Distinguish
+   failures exposing the seeded unsafe behaviour from test setup errors.
 
 ✅ **Done when:** the agent produces runnable tests and no TODO markers remain.
 
@@ -48,11 +81,21 @@ so you always know when you're done with that step.
 
 ## Part 3 — Build the orchestrator (~15 min)
 
-1. Open `orchestrator.prompt.md` and replace all TODOs:
+1. Open `.github/agents/orchestrator.agent.md` and replace all TODOs:
    - Role: coordinate `code-reviewer` then `test-writer` in sequence
    - Instructions: review first → pass findings to the test-writer → summarise both outputs
 2. Think about what context the orchestrator needs to pass between agents.
-3. Run the orchestrator against `review-target.ts` and observe how it delegates.
+3. Select `orchestrator` in the Chat agent dropdown and attach
+   `exercises/exercise-8/starter/review-target.ts`. For example:
+
+   > Use the code-reviewer subagent to review the attached file. Pass its
+   > findings to the test-writer subagent to generate tests for the intended
+   > safe behaviour. Run the two subagents in that order and summarise both
+   > outputs. Actually delegate the work; do not just describe a pipeline.
+
+4. Inspect the Chat tool activity: confirm the reviewer was invoked first and
+   the test writer received its findings. A response merely claiming to have
+   delegated is not enough.
 
 ✅ **Done when:** a single orchestrator prompt triggers both agents in sequence.
 
@@ -60,7 +103,9 @@ so you always know when you're done with that step.
 
 ## Part 4 — Run the full pipeline & reflect (~10 min)
 
-1. Reset to a clean run — one prompt to the orchestrator, no manual steering.
+1. Start a fresh chat with `orchestrator` selected and the target attached.
+   Keep your completed agent definitions; do not reset your Git changes.
+   Send one prompt, with no manual steering between the two delegated tasks.
 2. Observe: how does it plan, delegate, and summarise?
 3. Reflect: what did the multi-agent pipeline give you that a single chat prompt
    wouldn't?
@@ -70,7 +115,7 @@ so you always know when you're done with that step.
 ---
 
 ## Copilot features practised
-- **Custom agents** (`.github/agents/*.prompt.md`)
+- **Custom agents** (`.github/agents/*.agent.md`)
 - **Subagents** — delegating scoped work to a specialist role
 - **Orchestration** — chaining agents and passing context between them
 
@@ -87,8 +132,20 @@ security review both benefit from deeper reasoning.
 - Don't hand-fix `review-target.ts` — let the agents surface the issues.
 
 ## Definition of done
-- All three `*.prompt.md` files have real `name`/`description` and no `TODO` markers.
-- You've run the full orchestrated pipeline end-to-end at least once.
+- All three `*.agent.md` files have real `name`/`description` and no `TODO` markers.
+- You've observed the full orchestrated pipeline end-to-end at least once:
+  actual reviewer delegation, its findings passed to the test writer, and a
+  final summary of both outputs.
+- You've reviewed and run the generated tests and can explain the reflection.
+
+## Check and save your progress
+
+From the repository root, run `npm run check:exercise -- 8`. This checks the
+agent definitions only. The completion marker and badge use that automated
+result; they are not proof that the agents ran. Complete the manual pipeline
+steps above before marking the exercise done. Once both are done, stage your work with
+`git add .github/agents exercises/exercise-8`, then follow
+[the commit, pull, push, and Actions steps](../../README.md#progress-tracking).
 
 ---
 Works identically in a **GitHub Codespace** or **locally in VS Code**.

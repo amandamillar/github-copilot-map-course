@@ -37,7 +37,7 @@ By the end you will have:
    inline chat.
 6. Select `averageTestDurationMs`, open inline chat, and type `/fix`. Review the
    proposed change before accepting.
-7. Type-check your work: `npm run typecheck`.
+7. From `exercises/exercise-1/starter`, type-check your work: `npm run typecheck`.
 
 ## Copilot features practised
 - **Inline completions** (ghost text → `Tab`)
@@ -65,6 +65,14 @@ well-defined. You will compare models deliberately in Exercise 3.
   quiet. Pause after a comment or signature and let it suggest.
 
 ## Definition of done
-- No `TODO` or `not implemented` markers remain in `starter/utils.ts`.
+- All functions in `starter/utils.ts` are implemented.
 - `npm run typecheck` passes with no errors.
 - `averageTestDurationMs` returns a correct average.
+
+## Check and save your progress
+
+From the repository root, run `npm run check:exercise -- 1`. This checks the
+utility outputs, including single-run and multi-run averages, and runs the
+TypeScript check. Instructional comments mentioning TODOs do not cause failure.
+Once it passes, stage your work with `git add exercises/exercise-1`, then follow
+[the commit, pull, push, and Actions steps](../../README.md#progress-tracking).

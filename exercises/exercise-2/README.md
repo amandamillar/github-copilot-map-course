@@ -47,8 +47,18 @@ prompts quickly.
   specific enough yet.
 
 ## Definition of done
-- No `TODO` or `not implemented` markers remain in `starter/csv-parser.ts`.
-- `RESULTS.md` has **no `_(placeholder)_` text left**.
+- All three functions in `starter/csv-parser.ts` are implemented.
+- `RESULTS.md` has no unanswered placeholders.
+
+## Check and save your progress
+
+From the repository root, run `npm run check:exercise -- 2`. All three attempts
+must filter correctly, trim headers and values, and ignore blank lines. Fill
+in every answer field in `RESULTS.md`; the example placeholder in the quoted
+instructions can stay. The check verifies the fields are filled in, not the
+quality of your observations.
+Once it passes, stage your work with `git add exercises/exercise-2`, then follow
+[the commit, pull, push, and Actions steps](../../README.md#progress-tracking).
 
 ---
 Works identically in a **GitHub Codespace** or **locally in VS Code**.

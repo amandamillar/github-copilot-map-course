@@ -104,3 +104,16 @@ a reasoning model.
 - `npm test --workspace=exercises/exercise-5/starter` passes with zero
   critical or serious violations.
 - `starter/DEFECT-REPORT.md` exists and is non-empty.
+- Both Add to cart controls are accessible buttons that can be reached with
+  Tab and activated with Enter.
+
+## Check and save your progress
+
+After installing Chromium as above, run `npm run check:exercise -- 5` from the
+repository root. This also checks that both Add to cart controls can be reached
+and activated by keyboard, independently scans for critical/serious axe
+violations, and checks for a non-empty defect report. It does not judge the
+report's quality or guarantee full WCAG compliance; review those manually.
+Once it passes, stage your work with
+`git add exercises/exercise-5`, then follow
+[the commit, pull, push, and Actions steps](../../README.md#progress-tracking).

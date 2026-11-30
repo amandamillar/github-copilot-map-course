@@ -6,7 +6,7 @@
   "description": "Exercise 7 — Agent Mode starter (Test Case API + OpenAPI)",
   "scripts": {
     "start": "tsx src/app.ts",
-    "test": "node --import tsx --test \"tests/*.test.ts\"",
+    "test": "node --import tsx --test tests/api.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

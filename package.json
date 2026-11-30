@@ -12,6 +12,11 @@
     "exercises/exercise-8/starter"
   ],
   "scripts": {
+    "check:exercise": "node --import tsx .github/checks/check.mjs",
+    "test:checks": "node --test .github/checks/check.test.mjs .github/checks/update-progress.test.mjs",
     "install:playwright": "npm run test:install --workspace=exercises/exercise-3/starter && npm run test:install --workspace=exercises/exercise-5/starter"
+  },
+  "devDependencies": {
+    "yaml": "^2.8.1"
   }
 }

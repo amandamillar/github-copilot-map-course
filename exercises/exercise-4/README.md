@@ -14,8 +14,9 @@ to add **`markTestCasePassed(id)`** — mark a test case as passed — the TDD w
 
 ## The workflow (do it in this order)
 1. **Red** — in `tests/api.test.ts`, use Copilot Chat **`/tests`** to generate
-   tests for `markTestCasePassed` (existing id → `passed` becomes `true`;
-   unknown id → your chosen behaviour). Run them and watch them **fail**.
+   separate tests for `markTestCasePassed` (existing id → `passed` becomes
+   `true`; unknown id → your chosen behaviour). Keep the existing tests, then
+   run the new ones and watch them **fail**.
 2. **Green** — implement `markTestCasePassed` in `src/api.ts` with inline
    completions until the tests pass.
 3. **Refactor** — select the method and use **`/fix`** to tidy it.
@@ -24,7 +25,8 @@ to add **`markTestCasePassed(id)`** — mark a test case as passed — the TDD w
    runs the test suite and prints a plain-English summary (total tests, passed,
    failed, any failures by name). Run it with `npm run summary`.
 
-Run tests with `npm test`.
+From `exercises/exercise-4/starter`, run tests with `npm test` and the summary
+with `npm run summary`.
 
 ## Copilot features practised
 - Slash commands **`/tests`**, **`/fix`**, **`/doc`**
@@ -40,7 +42,8 @@ A 🟡 **Balanced** model suits this multi-step, everyday workflow. Reach for a
 - Write (or generate) the test **before** the implementation — let it fail
   first so you know it's real.
 - Decide the unknown-id behaviour deliberately (throw `TestCaseNotFoundError`?) and
-  assert it — don't leave it implicit.
+  assert it — don't leave it implicit. The check accepts throwing an error or
+  returning no result (`undefined`/`null`) for an unknown id.
 - `/doc` is great, but read what it writes; docs that lie are worse than none.
 - For the summary script, tell Copilot: *"write a Node.js script using the
   `node:child_process` module that runs `npm test` in this directory, captures
@@ -56,6 +59,17 @@ A 🟡 **Balanced** model suits this multi-step, everyday workflow. Reach for a
 ## Definition of done
 - `markTestCasePassed` is implemented and documented (has a `/** ... */` block).
 - The `it.todo` placeholder is replaced with real, passing tests.
-- `npm test` passes with no `todo`/pending tests left.
+- Keep the four existing tests and add separate tests for existing and unknown
+  ids: at least six tests pass, with no skipped or `todo`/pending tests.
 - `scripts/run-summary.ts` exists and `npm run summary` prints a human-readable
   result summary to stdout.
+
+## Check and save your progress
+
+From the repository root, run `npm run check:exercise -- 4`. This checks the
+operation independently, its JSDoc, the learner tests, and summary counts.
+It also runs the summary against a temporary copy containing an intentional
+failing test, to check that failures are counted and named. Your exercise files
+are not changed by that probe.
+Once it passes, stage your work with `git add exercises/exercise-4`, then follow
+[the commit, pull, push, and Actions steps](../../README.md#progress-tracking).

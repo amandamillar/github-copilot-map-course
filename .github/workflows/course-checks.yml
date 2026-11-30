@@ -1,0 +1,96 @@
+name: Course checks
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: course-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verification:
+    name: Verify course checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - run: npm run test:checks
+  exercise-1:
+    uses: ./.github/workflows/check-exercise.yml
+    with:
+      exercise: 1
+  exercise-2:
+    uses: ./.github/workflows/check-exercise.yml
+    with:
+      exercise: 2
+  exercise-3:
+    uses: ./.github/workflows/check-exercise.yml
+    with:
+      exercise: 3
+  exercise-4:
+    uses: ./.github/workflows/check-exercise.yml
+    with:
+      exercise: 4
+  exercise-5:
+    uses: ./.github/workflows/check-exercise.yml
+    with:
+      exercise: 5
+  exercise-6:
+    uses: ./.github/workflows/check-exercise.yml
+    with:
+      exercise: 6
+  exercise-7:
+    uses: ./.github/workflows/check-exercise.yml
+    with:
+      exercise: 7
+  exercise-8:
+    uses: ./.github/workflows/check-exercise.yml
+    with:
+      exercise: 8
+  progress:
+    name: Record progress
+    if: ${{ always() && !cancelled() && needs.verification.result == 'success' }}
+    needs: [verification, exercise-1, exercise-2, exercise-3, exercise-4, exercise-5, exercise-6, exercise-7, exercise-8]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Update progress and badge
+        env:
+          RESULT_1: ${{ needs.exercise-1.result }}
+          RESULT_2: ${{ needs.exercise-2.result }}
+          RESULT_3: ${{ needs.exercise-3.result }}
+          RESULT_4: ${{ needs.exercise-4.result }}
+          RESULT_5: ${{ needs.exercise-5.result }}
+          RESULT_6: ${{ needs.exercise-6.result }}
+          RESULT_7: ${{ needs.exercise-7.result }}
+          RESULT_8: ${{ needs.exercise-8.result }}
+        run: node .github/checks/update-progress.mjs
+      - name: Commit progress to the checked branch
+        run: |
+          set -e
+          git add README.md .github/completion
+          if git diff --staged --quiet; then
+            echo "Progress is already up to date."
+            exit 0
+          fi
+          remote_head=$(git ls-remote origin "refs/heads/${GITHUB_REF_NAME}" | cut -f1)
+          if [ "$remote_head" != "$GITHUB_SHA" ]; then
+            echo "::error::The branch changed while checks were running. Push or rerun checks on the latest commit."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update course progress"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"

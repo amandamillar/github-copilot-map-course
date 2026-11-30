@@ -1,0 +1,28 @@
+name: Check an exercise
+
+on:
+  workflow_call:
+    inputs:
+      exercise:
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Exercise ${{ inputs.exercise }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        if: inputs.exercise == 3 || inputs.exercise == 5
+        run: npx playwright install --with-deps chromium
+      - name: Check exercise
+        run: npm run check:exercise -- "${{ inputs.exercise }}"
