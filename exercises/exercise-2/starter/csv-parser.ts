@@ -23,8 +23,33 @@ export function filterCsvAttempt1(
   column: string,
   value: string,
 ): CsvRow[] {
-  // TODO: implement using a minimal prompt
-  throw new Error("not implemented");
+  // Parse the CSV and filter rows where the specified column matches the given value.
+  const lines = csv
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+
+  if (lines.length === 0) {
+    return [];
+  }
+
+  const headers = lines[0].split(",").map((header) => header.trim());
+  const trimmedColumn = column.trim();
+
+  if (!headers.includes(trimmedColumn)) {
+    return [];
+  }
+
+  const trimmedValue = value.trim();
+
+  return lines.slice(1).flatMap((line) => {
+    const fields = line.split(",").map((field) => field.trim());
+    const row = Object.fromEntries(
+      headers.map((header, index) => [header, fields[index] ?? ""]),
+    ) as CsvRow;
+
+    return row[trimmedColumn] === trimmedValue ? [row] : [];
+  });
 }
 
 // =====================================================================
@@ -32,13 +57,48 @@ export function filterCsvAttempt1(
 // Describe inputs, outputs, and edge cases (headers, empty lines,
 // whitespace trimming) before implementing.
 // =====================================================================
+/**
+ * Parse raw CSV text using simple comma-separated syntax and return rows that
+ * match an exact column value.
+ *
+ * - Use the first non-empty line as the header row.
+ * - Trim whitespace from headers and fields.
+ * - Skip empty lines.
+ * - Match the trimmed column name to the trimmed comparison value exactly.
+ * - Fill missing fields with an empty string and ignore extra fields.
+ * - Return an empty array for empty input or an unknown column.
+ */
 export function filterCsvAttempt2(
   csv: string,
   column: string,
   value: string,
 ): CsvRow[] {
-  // TODO: implement guided by a more specific prompt
-  throw new Error("not implemented");
+  const lines = csv
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+
+  if (lines.length === 0) {
+    return [];
+  }
+
+  const headers = lines[0].split(",").map((header) => header.trim());
+  const trimmedColumn = column.trim();
+
+  if (!headers.includes(trimmedColumn)) {
+    return [];
+  }
+
+  const trimmedValue = value.trim();
+
+  return lines.slice(1).flatMap((line) => {
+    const fields = line.split(",").map((field) => field.trim());
+    const row = Object.fromEntries(
+      headers.map((header, index) => [header, fields[index] ?? ""]),
+    ) as CsvRow;
+
+    return row[trimmedColumn] === trimmedValue ? [row] : [];
+  });
 }
 
 // =====================================================================
@@ -47,7 +107,19 @@ export function filterCsvAttempt2(
 // plus explicit types, then implement.
 // =====================================================================
 /**
- * TODO: replace this stub with your high-quality prompt and implementation.
+ * Parse raw CSV text and return the rows whose requested column exactly equals
+ * the requested value.
+ *
+ * Prompt:
+ * Implement filterCsvAttempt3 using only simple comma-separated CSV syntax.
+ * - Treat the first non-empty line as the header row; trim whitespace from
+ *   headers and fields.
+ * - Return a CsvRow[] where each row is keyed by its trimmed header name.
+ * - Skip empty lines.
+ * - Match the value exactly and use the trimmed value as the comparison value.
+ * - Fill missing fields with an empty string.
+ * - Ignore extra fields beyond the header count.
+ * - Return [] for empty input or for an unknown column.
  *
  * @param csv    - Raw CSV text. The first line is the header row.
  * @param column - The header name to match against.
@@ -62,6 +134,30 @@ export function filterCsvAttempt3(
   column: string,
   value: string,
 ): CsvRow[] {
-  // TODO: implement guided by a rich, precise prompt
-  throw new Error("not implemented");
+  const lines = csv
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+
+  if (lines.length === 0) {
+    return [];
+  }
+
+  const headers = lines[0].split(",").map((header) => header.trim());
+  const trimmedColumn = column.trim();
+
+  if (!headers.includes(trimmedColumn)) {
+    return [];
+  }
+
+  const trimmedValue = value.trim();
+
+  return lines.slice(1).flatMap((line) => {
+    const fields = line.split(",").map((field) => field.trim());
+    const row = Object.fromEntries(
+      headers.map((header, index) => [header, fields[index] ?? ""]),
+    ) as CsvRow;
+
+    return row[trimmedColumn] === trimmedValue ? [row] : [];
+  });
 }
