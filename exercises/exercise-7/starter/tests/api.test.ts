@@ -61,5 +61,21 @@ describe("test cases API", () => {
     assert.equal(res.status, 404);
   });
 
-  // The agent should add tests here for DELETE /tests/:id.
+  it("deletes an existing test case", async () => {
+    const { testCase } = await createTestCase("delete me");
+    const deleteRes = await fetch(`${base}/tests/${testCase.id}`, {
+      method: "DELETE",
+    });
+    assert.equal(deleteRes.status, 204);
+
+    const getRes = await fetch(`${base}/tests/${testCase.id}`);
+    assert.equal(getRes.status, 404);
+  });
+
+  it("returns 404 when deleting an unknown id", async () => {
+    const res = await fetch(`${base}/tests/9999`, {
+      method: "DELETE",
+    });
+    assert.equal(res.status, 404);
+  });
 });

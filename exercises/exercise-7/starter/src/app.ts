@@ -72,9 +72,15 @@ export function createApp(): Server {
       return sendJson(res, 200, testCase);
     }
 
-    // TODO (agent): add DELETE /tests/:id
-    //   - 204 No Content when the test case existed and was removed
-    //   - 404 { error } when it does not exist
+    // DELETE /tests/:id
+    if (req.method === "DELETE" && isTests && parts.length === 2) {
+      const id = Number(parts[1]);
+      if (!testCases.delete(id)) {
+        return sendJson(res, 404, { error: `Test case ${id} not found` });
+      }
+      res.writeHead(204);
+      return res.end();
+    }
 
     return sendJson(res, 404, { error: "Not found" });
   });

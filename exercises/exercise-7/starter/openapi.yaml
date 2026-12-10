@@ -43,7 +43,19 @@ paths:
           description: The test case
         "404":
           description: Test case not found
-    # TODO (agent): document the DELETE /tests/{id} operation here.
+    delete:
+      summary: Delete a test case
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Test case deleted
+        "404":
+          description: Test case not found
 components:
   schemas:
     TestCase:
