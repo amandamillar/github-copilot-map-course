@@ -7,9 +7,15 @@
  * Your job: add the missing `markTestCasePassed` operation, test-first.
  */
 
+/**
+ * Represents a test case managed by the API.
+ */
 export interface TestCase {
+  /** The test case's unique identifier. */
   id: number;
+  /** A human-readable name describing the test case. */
   name: string;
+  /** Whether the test case has passed. */
   passed: boolean;
 }
 
@@ -61,17 +67,16 @@ export class TestRunApi {
     return testCase;
   }
 
-  // ---------------------------------------------------------------
-  // TODO: implement markTestCasePassed
-  //
-  // markTestCasePassed(id: number): TestCase should mark the matching
-  // test case as passed (passed = true) and return it, throwing
-  // TestCaseNotFoundError when the id does not exist.
-  //
-  // Follow the workflow in the exercise README:
-  //   1. Write a failing test in tests/api.test.ts first (/tests)
-  //   2. Implement here using inline completions
-  //   3. Refactor with /fix
-  //   4. Document with /doc (add a /** ... */ block above the method)
-  // ---------------------------------------------------------------
+  /**
+   * Mark a test case as passed.
+   *
+   * @param id - The id of the test case to mark as passed.
+   * @returns The updated test case.
+   * @throws {TestCaseNotFoundError} If no test case has the given id.
+   */
+  markTestCasePassed(id: number): TestCase {
+    const testCase = this.getTestCase(id);
+    testCase.passed = true;
+    return testCase;
+  }
 }

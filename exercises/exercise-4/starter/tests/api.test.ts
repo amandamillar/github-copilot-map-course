@@ -2,7 +2,9 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { TestRunApi, TestCaseNotFoundError } from "../src/api.ts";
 
+/** Tests registration of test cases and their incrementing IDs. */
 describe("registerTestCase", () => {
+  /** Registers multiple test cases and verifies their initial state. */
   it("registers a test case with an incrementing id", () => {
     const api = new TestRunApi();
     const first = api.registerTestCase("login with valid credentials");
@@ -35,13 +37,25 @@ describe("getTestCase", () => {
   });
 });
 
+/** Tests marking registered test cases as passed. */
 describe("markTestCasePassed", () => {
-  // TODO: use Copilot Chat `/tests` to generate tests for markTestCasePassed.
-  //
-  // Your tests should cover:
-  //   - marking an existing test case so that getTestCase().passed is then true
-  //   - marking an unknown id (decide and assert the behaviour)
-  //
-  // Write these FIRST and watch them fail before implementing markTestCasePassed.
-  it.todo("marks an existing test case as passed");
+  /** Marks an existing test case and verifies that it is persisted. */
+  it("marks an existing test case as passed", () => {
+    const api = new TestRunApi();
+    const testCase = api.registerTestCase("checkout");
+
+    const marked = api.markTestCasePassed(testCase.id);
+
+    assert.equal(marked.passed, true);
+    assert.equal(api.getTestCase(testCase.id).passed, true);
+  });
+
+  it("throws TestCaseNotFoundError for an unknown id", () => {
+    const api = new TestRunApi();
+
+    assert.throws(
+      () => api.markTestCasePassed(999),
+      TestCaseNotFoundError,
+    );
+  });
 });
