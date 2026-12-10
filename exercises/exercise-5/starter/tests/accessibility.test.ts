@@ -1,8 +1,12 @@
+// @ts-ignore: Node.js built-in types may not be included in this exercise's TypeScript config.
 import { test } from 'node:test';
+// @ts-ignore: Node.js built-in types may not be included in this exercise's TypeScript config.
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
+// @ts-ignore: Node.js built-in types may not be included in this exercise's TypeScript config.
 import path from 'node:path';
+// @ts-ignore: Node.js built-in types may not be included in this exercise's TypeScript config.
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
