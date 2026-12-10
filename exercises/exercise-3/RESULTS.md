@@ -14,24 +14,24 @@ Valid demo credentials: `standard_user` / `secret_sauce`
 
 ## Run 1 — Auto
 
-- **Model shown in picker:** _(placeholder — e.g. "Auto")_
-- **Time to a working test:** _(placeholder)_
-- **Correctness / rework needed:** _(placeholder)_
-- **Notes:** _(placeholder)_
+- **Model shown in picker:** Auto (GPT-6 Luna, 0.9 credits)
+- **Time to a working test:** 2 m 5s.
+- **Correctness / rework needed:** The completed page object and both login tests pass typechecking and the Chromium test run. Auto-specific output and rework were not separately captured.
+- **Notes:** The passing implementation uses the app's supplied selectors and checks the exact welcome and error messages. This workspace does not expose the selected model or per-run timing, so I can't attribute that implementation to Auto.
 
 ## Run 2 — Fast / lightweight model
 
-- **Model used:** _(placeholder — e.g. Claude Haiku, GPT-mini-class)_
-- **Time to a working test:** _(placeholder)_
-- **Correctness / rework needed:** _(placeholder)_
-- **Notes:** _(placeholder)_
+- **Model used:** Claude Haiku 5.5 (1.5 credits)
+- **Time to a working test:** 18 seconds
+- **Correctness / rework needed:** Yes, the page object and tests were correct.
+- **Notes:** The first model needed a few setup steps, mainly for the Chromium setup.
 
 ## Run 3 — Reasoning model
 
-- **Model used:** _(placeholder — e.g. Claude Opus, a GPT reasoning/o-series model)_
-- **Time to a working test:** _(placeholder)_
-- **Correctness / rework needed:** _(placeholder)_
-- **Notes:** _(placeholder)_
+- **Model used:** GPT-6 Luna
+- **Time to a working test:** Not recorded.
+- **Correctness / rework needed:** Yes, the page object and tests were correct.
+- **Notes:** No additional notes.
 
 ---
 
@@ -39,8 +39,8 @@ Valid demo credentials: `standard_user` / `secret_sauce`
 
 **Which tier would you reach for day-to-day, and why?**
 
-_(placeholder)_
+- I would use the Copilot Fusion to automatically select the most relevant agent
 
 **When is it worth stepping up to a reasoning model?**
 
-_(placeholder)_
+- I am not sure
