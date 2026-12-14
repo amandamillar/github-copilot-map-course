@@ -112,6 +112,21 @@ test('interactive elements are keyboard-accessible', async () => {
     console.log(
       `keyboard-accessible check: ${results.violations.length} violation(s) found`
     );
+
+    const buttons = page.getByRole('button', { name: /add to cart/i });
+    assert.equal(await buttons.count(), 2, 'Both products must have an accessible Add to cart button');
+    for (let i = 0; i < 2; i++) {
+      const button = buttons.nth(i);
+      await button.evaluate((element) => element.addEventListener('click', () => element.setAttribute('data-keyboard-check', 'clicked'), { once: true }));
+      let focused = false;
+      for (let tab = 0; tab < 40 && !focused; tab++) {
+        await page.keyboard.press('Tab');
+        focused = await button.evaluate((element) => element === document.activeElement);
+      }
+      assert.ok(focused, `Add to cart button ${i + 1} must be reachable by keyboard`);
+      await page.keyboard.press('Enter');
+      assert.equal(await button.getAttribute('data-keyboard-check'), 'clicked', 'Enter must activate Add to cart');
+    }
   } finally {
     await browser.close();
   }
